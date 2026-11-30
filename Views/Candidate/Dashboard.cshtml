@@ -731,8 +731,11 @@
     <div class="welcome-banner">
         <div class="row align-items-center">
             <div class="col-md-8 welcome-content">
-                <h2>Welcome back, Candidate 👋</h2>
-                <p>
+                @* anam new *@
+                <h1>
+                    Welcome back, @(ViewBag.CandidateName?.ToString().TrimStart('1', ' ') ?? "Candidate") 👋
+                </h1>
+                @* anam end*@                <p>
                     Track your applications, discover new opportunities
                     and take the next step in your career.
                 </p>
@@ -854,7 +857,7 @@
                 <div class="stat-bottom">
                     <span>+1</span> from last week
                 </div>
-
+                
                  <div class="stat-bottom">
 
                     <a asp-controller="Candidate"
