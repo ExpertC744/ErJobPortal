@@ -4823,9 +4823,17 @@
 
 					<div class="sidebar-user-info">
 
+						@* anam new *@
+
 						<strong>
-							@ViewData["UserName"]
+							@(ViewData["Panel"]?.ToString() == "Candidate"
+														? (Context.Session.GetString("CandidateName")?.TrimStart('1', ' ') ?? "Candidate")
+														: (ViewData["Panel"]?.ToString() == "Organization"
+														? (Context.Session.GetString("sOrgName") ?? "Organization")
+														: ViewData["UserName"]))
 						</strong>
+
+						@* anam end*@
 
 						<small>
 							@ViewData["Panel"]
@@ -4951,9 +4959,17 @@ else
 
 							<div class="header-user-info">
 
+								@* anam new*@
+
 								<strong>
-									@ViewData["sOrgName"]
+									@(ViewData["Panel"]?.ToString() == "Candidate"
+																		? (Context.Session.GetString("CandidateName")?.TrimStart('1', ' ') ?? "Candidate")
+																		: (ViewData["Panel"]?.ToString() == "Organization"
+																		? (Context.Session.GetString("sOrgName") ?? "Organization")
+																		: ViewData["UserName"]))
 								</strong>
+
+								@* anam end *@
 
 								<small>
 									@ViewData["Panel"]

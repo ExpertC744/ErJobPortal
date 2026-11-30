@@ -140,13 +140,33 @@ namespace ErJobPortal.Controllers
             // EXISTING DASHBOARD CODE
             // =========================================================
 
-            ViewBag.CandidateID = candidateId;
+            //ViewBag.CandidateID = candidateId;
 
-            ViewBag.CandidateName = HttpContext.Session.GetString("CandidateName");
+            //ViewBag.CandidateName = HttpContext.Session.GetString("CandidateName");
 
-            ViewBag.CandidateEmail = HttpContext.Session.GetString("CandidateEmail");
+            //ViewBag.CandidateEmail = HttpContext.Session.GetString("CandidateEmail");
 
+            //ViewBag.CandidateCode = candidateCode;
+            // GET CANDIDATE CONTACT DETAILS anam new
+            // GET CANDIDATE CONTACT DETAILS
+            var candidateContact =
+                _repository.GetCandidateContactDetails(candidateId.Value);
+
+            // Get candidate name
+            string candidateName =
+                candidateContact?.CandidateName ?? "Candidate";
+
+            // Assign candidate details
+            ViewBag.CandidateID = candidateId.Value;
+            ViewBag.CandidateName = candidateName;
+            ViewBag.CandidateEmail = candidateContact?.Email ?? "";
             ViewBag.CandidateCode = candidateCode;
+
+            // Save name for shared header and sidebar
+            HttpContext.Session.SetString("CandidateName", candidateName);
+
+            // GET CANDIDATE CONTACT DETAILS end
+            // GET CANDIDATE CONTACT DETAILS anam end
 
             // =========================================================
             // CHECK WHETHER CANDIDATE HAS ENTERED ANY PROFILE DATA
