@@ -165,17 +165,16 @@
                                     @item.RegDate?.ToString("dd-MM-yyyy")
 
                                 </td>
-
+                                @* anam *@
 
                                 <td>
-                                    <button type="button" asp-controller="Organization" asp-action="ViewOrgProfile" asp-route-id="@item.orgCode"
-                                            class="master-view-btn"
-                                            data-id="@item.nID">
-
+                                    <a asp-controller="Organization"
+                                       asp-action="ViewOrgProfile"
+                                       asp-route-id="@item.orgCode"
+                                       class="master-view-btn"
+                                       style="display:inline-block; text-decoration:none;">
                                         View
-
-                                    </button>
-
+                                    </a>
                                 </td>
 
                             </tr>

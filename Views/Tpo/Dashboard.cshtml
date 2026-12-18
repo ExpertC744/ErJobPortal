@@ -529,25 +529,20 @@
     <div class="welcome-banner">
         <div class="row align-items-center">
             <div class="col-md-8 welcome-content">
-                <h2>Welcome back, TPO 👋</h2>
-
-<p>
-    Manage your college activities, connect with organizations,
-    track student opportunities and support your students' career growth.
-</p>
+                <h2>Welcome back, @(Context.Session.GetString("TPOName") ?? "TPO") 👋</h2>
+                <p>
+                    Manage your college activities, connect with organizations,
+                    track student opportunities and support your students' career growth.
+                </p>
             </div>
-
             <div class="col-md-4 text-md-end">
-    <a asp-controller="TPO"
-       asp-action="EditProfile"
-       class="profile-btn">
-        <i class="fas fa-user-edit"></i>
-        Complete Profile
-    </a>
-</div>
+                <a asp-controller="TPO" asp-action="EditProfile" class="profile-btn">
+                    <i class="fas fa-user-edit"></i>
+                    Complete Profile
+                </a>
+            </div>
         </div>
     </div>
-
 
     <!-- Statistics -->
     <div class="row">
@@ -592,12 +587,11 @@
                 </div>
 
                 <div class="stat-number">
-                    8
+                    @(ViewBag.OpenJobCount ?? 0)
                 </div>
 
-                <div class="stat-bottom">
-                    <span>+2</span> new opportunities
-                </div>
+
+           
 
             </div>
         </div>
