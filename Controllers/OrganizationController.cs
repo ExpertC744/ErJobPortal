@@ -6189,10 +6189,10 @@ WHERE nID = @nID
             }
 
             // Organization users can view only their own profile.
-            if (model.nOrgID != orgID.Value)
-            {
-                return Forbid();
-            }
+            //if (model.nOrgID != orgID.Value)
+            //{
+            //    return Forbid();
+            //}
 
             ViewData["Title"] = "View Organization Profile";
             ViewData["Panel"] = "Organization";

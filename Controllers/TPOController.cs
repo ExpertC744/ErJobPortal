@@ -32,31 +32,49 @@ namespace ErJobPortal.Controllers
 
 
         // =====================================================
-        // TPO DASHBOARD
+        // TPO DASHBOARD anam
         // =====================================================
 
         [HttpGet]
         public IActionResult Dashboard()
         {
-            int? tpoId =
-                HttpContext.Session.GetInt32("TPOID");
+            int? tpoId = HttpContext.Session.GetInt32("TPOID");
 
             if (tpoId == null)
             {
-                return RedirectToAction(
-                    "TPOLogin",
-                    "Account");
+                return RedirectToAction("TPOLogin", "Account");
+            }
+
+            const string query = @"
+        SELECT
+            COUNT(*) AS OpenJobs,
+            COUNT(CASE WHEN dRegisterDate >= DATEADD(DAY, -7, GETDATE())
+                       THEN 1 END) AS NewJobs
+        FROM tblPost
+        WHERE nBit = 1
+          AND ISNULL(nExpireBit, 0) = 0;";
+
+            using (SqlConnection con = new SqlConnection(
+                _configuration.GetConnectionString("DefaultConnection")))
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                con.Open();
+
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        ViewBag.OpenJobCount = Convert.ToInt32(reader["OpenJobs"]);
+                        ViewBag.NewJobCount = Convert.ToInt32(reader["NewJobs"]);
+                    }
+                }
             }
 
             ViewData["Panel"] = "TPO";
-
-            ViewData["UserName"] =
-                HttpContext.Session.GetString("TPOName")
-                ?? "TPO";
+            ViewData["UserName"] = HttpContext.Session.GetString("TPOName") ?? "TPO";
 
             return View();
         }
-
 
         // =====================================================
         // VIEW TPO + SUB TPO DETAILS

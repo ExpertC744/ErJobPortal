@@ -764,6 +764,7 @@
                 );
 
                 if (!collegeId || String(collegeId) === '0') {
+
                     return;
                 }
 
@@ -771,17 +772,15 @@
                     '@Url.Action("GetCollegeCodes", "Account")',
                     { collegeId: collegeId }
                 )
-                .done(function (data) {
+                   .done(function (data) {
 
-                    $.each(data || [], function (_, item) {
+        $.each(data || [], function (_, item) {
 
-                        // nID is the database identifier.
-                        // nCode is the displayed college code.
-                        codeSelect.append(
-                            new Option(item.nCode, item.nID)
-                        );
+            codeSelect.append(
+                new Option(item.nCode, item.nCode)   // ← changed
+            );
 
-                    });
+        });
 
                     if (selectedCode !== null &&
                         selectedCode !== undefined) {
